@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Stories & Blog</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="main-header"></header>
+
+    <main class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-semibold text-center text-gray-800 mb-12">Patient Stories & Blog</h2>
+            <div id="blog-posts-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog posts will be dynamically injected here by script.js -->
+                <p class="text-center text-gray-500 col-span-full about-text-font" id="loading-message">Loading insights...</p>
+            </div>
+            <!-- Note: The "View All Stories" button is removed as this is the dedicated page -->
+        </div>
+    </main>
+
+    <footer id="main-footer"></footer>
+    <script src="script.js"></script>
+</body>
+</html>

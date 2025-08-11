@@ -1,0 +1,61 @@
+:root {
+    --color-primary: #2E7D32; /* Sage Green */
+    --color-primary-dark: #1B5E20;
+    --color-accent: #80CBC4; /* Muted Teal */
+    --color-accent-hover: #4DB6AC;
+    --color-background-light: #FAFAF9;
+    --color-text-dark: #1F2937;
+    --color-text-medium: #4B5563;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    transition: all 0.3s ease-in-out;
+}
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-accent-hover));
+    box-shadow: 0 8px 20px rgba(0, 150, 136, 0.3);
+}
+
+/* Glassmorphism Header */
+.glass-header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    transition: background 0.3s ease-in-out;
+}
+
+/* Fade-in animation */
+.fade-in {
+    animation: fadeIn 1s ease-in-out forwards;
+    opacity: 0;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Smooth Section Reveal on Scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Background Zoom */
+.hero-bg {
+    transition: transform 8s ease;
+}
+.hero-bg:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile Nav Animation */
+.mobile-nav-open {
+    transform: translateX(0);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
