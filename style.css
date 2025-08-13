@@ -59,3 +59,39 @@
     transform: translateX(0);
     transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
+/* style.css */
+
+/* Set a base font for all text */
+body {
+    font-family: 'Inter', sans-serif; /* Your chosen body font */
+    color: #333; /* A dark gray for better readability */
+    line-height: 1.6; /* Improves readability of paragraphs */
+}
+
+/* Set a different font for all headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif; /* Your chosen heading font */
+    color: #1a202c; /* A darker color for emphasis */
+    font-weight: 700; /* Bold headings */
+}
+
+/* You can also target specific elements */
+p {
+    font-size: 1rem; /* Adjust paragraph size */
+}
+
+a {
+    text-decoration: none; /* Remove underlines from links by default */
+    color: #007bff; /* A nice blue for links */
+}
+body {
+    /* This will apply the font to all text on the page */
+    font-family: 'Lora', serif;
+}
+
+p {
+    /* Or, you can target just the paragraph tag */
+    font-family: 'Lora', serif;
+    font-size: 1rem; /* Adjust size as needed */
+    line-height: 1.6; /* Important for readability */
+}

@@ -3,57 +3,58 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Function to generate the header HTML
     function getHeaderHTML() {
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const links = [
-        { name: 'Home', href: 'index.html' },
-        { name: 'About Us', href: 'about.html' },
-        { name: 'Services', href: 'services.html' },
-        { name: 'Team', href: 'team.html' },
-        { name: 'Insights', href: 'insights.html' },
-        { name: 'Contact', href: 'contact.html' },
-    ];
-    
-    const navLinks = links.map(link => {
-        const activeClass = link.href === currentPath ? 'active' : '';
-        return `<a href="${link.href}" class="header-link ${activeClass} text-gray-600 hover:text-accent-600 transition-colors duration-200 px-3 py-2 rounded-md font-medium">${link.name}</a>`;
-    }).join('');
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+        const links = [
+            { name: 'Home', href: 'index.html' },
+            { name: 'About Us', href: 'about.html' },
+            { name: 'Services', href: 'services.html' },
+            { name: 'Team', href: 'team.html' },
+            { name: 'Insights', href: 'insights.html' },
+            { name: 'Contact', href: 'contact.html' },
+        ];
+        
+        const navLinks = links.map(link => {
+            const activeClass = link.href === currentPath ? 'active' : '';
+            return `<a href="${link.href}" class="header-link ${activeClass} text-gray-600 hover:text-accent-600 transition-colors duration-200 px-3 py-2 rounded-md font-medium">${link.name}</a>`;
+        }).join('');
 
-    return `
-        <div class="bg-neutral-50 shadow-sm sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center py-4 md:py-6">
-                    <div class="flex-shrink-0 flex items-center">
-                        <a href="index.html" class="flex items-center">
-                            <img src="Large Logo.png" alt="Dr. [Doctor's Name] Logo" class="h-8 sm:h-20 mr-0">
-                            <span class="text-2xl font-bold text-gray-800 leading-tight">
-                                Dr. [Doctor's Name]
-                                <span class="block text-sm text-gray-500 font-medium tracking-wide font-inter">Holistic Healing</span>
-                            </span>
-                        </a>
-                    </div>
-                    
-                    <nav class="hidden md:flex items-center space-x-4">
-                        ${navLinks}
-                        <a href="appointment.html" class="btn-primary inline-flex items-center justify-center text-white font-semibold py-2 px-6 rounded-full shadow-lg transition-all duration-300 hover:shadow-xl ml-4">
-                            Book Appointment
-                        </a>
-                    </nav>
-                    
-                    <div class="md:hidden flex items-center">
-                        <a href="appointment.html" class="btn-primary inline-flex items-center justify-center text-white font-semibold py-2 px-4 rounded-full shadow-md mr-4">
-                            Book
-                        </a>
-                        <button id="mobile-menu-toggle" class="text-gray-500 hover:text-gray-900 focus:outline-none">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                            </svg>
-                        </button>
+        return `
+            <div class="bg-neutral-50 shadow-sm sticky top-0 z-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center py-4 md:py-6">
+                        <div class="flex-shrink-0 flex items-center">
+                            <a href="index.html" class="flex items-center">
+                                <img src="Large Logo.png" alt="Dr. [Doctor's Name] Logo" class="h-8 sm:h-20 mr-0">
+                                <span class="text-2xl font-bold text-gray-800 leading-tight">
+                                    Dr. [Doctor's Name]
+                                    <span class="block text-sm text-gray-500 font-medium tracking-wide font-inter">Holistic Healing</span>
+                                </span>
+                            </a>
+                        </div>
+                        
+                        <nav class="hidden md:flex items-center space-x-4">
+                            ${navLinks}
+                            <a href="appointment.html" class="btn-primary inline-flex items-center justify-center text-white font-semibold py-2 px-6 rounded-full shadow-lg transition-all duration-300 hover:shadow-xl ml-4">
+                                Book Appointment
+                            </a>
+                        </nav>
+                        
+                        <div class="md:hidden flex items-center">
+                            <a href="appointment.html" class="btn-primary inline-flex items-center justify-center text-white font-semibold py-2 px-4 rounded-full shadow-md mr-4">
+                                Book
+                            </a>
+                            <button id="mobile-menu-toggle" class="text-gray-500 hover:text-gray-900 focus:outline-none">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    `;
-}
+        `;
+    }
+
     // Function to generate the footer HTML
     function getFooterHTML() {
         const links = [
@@ -86,7 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <div>
                         <h3 class="text-xl font-semibold text-gray-800 mb-2">Connect</h3>
                         <div class="flex space-x-4">
-                            <!-- Social Media Icons (SVG for clean display) -->
                             <a href="#" class="text-gray-400 hover:text-accent-600 transition-colors">
                                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M22.25 12.012c0-5.525-4.502-10.012-10.012-10.012S2.226 6.487 2.226 12.012c0 4.93 3.593 9.022 8.358 9.873v-6.994H7.873V12.01h2.711v-2.083c0-2.684 1.583-4.148 4.02-4.148 1.15 0 2.298.204 2.298.204V7.54h-1.42c-1.396 0-1.83.864-1.83 1.758v1.365h3.044l-.485 3.003h-2.559v6.994c4.765-.85 8.358-4.943 8.358-9.873z" />
@@ -170,6 +170,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Close menu when overlay is clicked
     overlay.addEventListener('click', closeMobileMenu);
 });
+
+// --- New functionality for smooth page transitions and reveal effects ---
+
 // Smooth reveal on scroll
 const revealElements = document.querySelectorAll('.reveal');
 window.addEventListener('scroll', () => {
@@ -185,14 +188,23 @@ window.addEventListener('scroll', () => {
 // Smooth page transition effect
 document.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', e => {
-        if (link.hostname === window.location.hostname) {
+        // Only apply transition to internal links
+        if (link.hostname === window.location.hostname && !link.href.includes('#')) {
             e.preventDefault();
             document.body.classList.add('fade-out');
             setTimeout(() => {
                 window.location = link.href;
-            }, 300);
+            }, 300); // Duration matches the transition time in CSS
         }
     });
 });
 
-
+// New listener to handle the fade-in effect on the new page
+window.addEventListener('load', () => {
+    document.body.classList.add('fade-in');
+    // We add a slight delay to ensure the `fade-in` class is active
+    // before we apply the `loaded` class to trigger the transition.
+    setTimeout(() => {
+        document.body.classList.add('loaded');
+    }, 10);
+});

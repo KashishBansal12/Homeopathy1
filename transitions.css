@@ -1,0 +1,141 @@
+/* =======================================
+   Base Styles & Transitions
+   ======================================= */
+/*
+  This ensures a smooth transition for any element
+  that has a transform property applied.
+*/
+html, body {
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease-in-out;
+}
+
+/*
+  Base styles for a more modern, clean look.
+*/
+body {
+    font-family: 'Inter', sans-serif;
+    color: #4B5563; /* Tailwind gray-600 */
+    background-color: #F9FAFB; /* Tailwind gray-50 */
+}
+
+/* =======================================
+   Page Transition Effects
+   ======================================= */
+
+/*
+  The fade-out effect for a page transition.
+  This class is applied to the body right before a user
+  navigates to a new page, creating a smooth fade.
+*/
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+/*
+  To ensure the transition is visible on the next page,
+  we start with a `fade-in` class that immediately
+  removes itself. This is a common trick for cross-page animations.
+*/
+body.fade-in {
+    opacity: 0;
+}
+body.fade-in.loaded {
+    opacity: 1;
+    transition: opacity 0.3s ease-in;
+}
+
+/* =======================================
+   Dynamic Loading Bar
+   ======================================= */
+/*
+  This element will be the dynamic green line.
+  It's fixed at the top of the viewport to be
+  visible across the entire page.
+*/
+#loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px; /* Adjust the thickness of the line */
+    background-color: #34D399; /* Tailwind green-400 */
+    width: 0%;
+    z-index: 9999;
+    transition: width 0.3s ease-out; /* Smooth transition for the width */
+}
+
+/*
+  The class that triggers the loading animation.
+  The width is set to 95% to give the impression of
+  loading in progress, but not yet complete.
+*/
+body.is-loading #loading-bar {
+    width: 95%;
+}
+
+/*
+  The class that marks the loading animation as complete.
+  The width is set to 100% and then immediately hidden.
+*/
+body.is-loading-complete #loading-bar {
+    width: 100%;
+    opacity: 0;
+    transition: width 0.1s ease-in, opacity 0.2s ease-in 0.1s;
+}
+
+/* =======================================
+   Header Animations
+   ======================================= */
+
+/*
+  Transition for header elements.
+  This makes changes like background color or box-shadow
+  smoother if you decide to add a "sticky" header effect.
+*/
+.bg-neutral-50 {
+    transition: all 0.3s ease-in-out;
+}
+
+/*
+  The header link itself, with a smooth transition for font-weight and color
+*/
+/* Base style for the link */
+.header-link {
+    position: relative;
+    text-decoration: none;
+    font-weight: 500; /* Base weight so the bold transition is visible */
+    transition: font-weight 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+/* Underline base */
+.header-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #34D399; /* Tailwind green-400 */
+    transition: width 0.3s ease, background-color 0.2s ease;
+}
+
+/* Hover: bold + underline together */
+.header-link:hover {
+    font-weight: 700; /* Bold */
+}
+
+.header-link:hover::after {
+    width: 100%;
+}
+
+/* Active page: stays bold + underline */
+.header-link.active {
+    font-weight: 700;
+}
+
+.header-link.active::after {
+    width: 100%;
+}
+
