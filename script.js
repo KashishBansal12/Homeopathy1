@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="flex justify-between items-center py-4 md:py-6">
                     <div class="flex-shrink-0 flex items-center">
                         <a href="index.html" class="flex items-center">
-                            <img src="Logo Large.png" alt="Dr. [Doctor's Name] Logo" class="h-8 sm:h-16 mr-2">
+                            <img src="Large Logo.png" alt="Dr. [Doctor's Name] Logo" class="h-8 sm:h-20 mr-0">
                             <span class="text-2xl font-bold text-gray-800 leading-tight">
                                 Dr. [Doctor's Name]
                                 <span class="block text-sm text-gray-500 font-medium tracking-wide font-inter">Holistic Healing</span>
@@ -194,4 +194,5 @@ document.querySelectorAll('a').forEach(link => {
         }
     });
 });
+
 
